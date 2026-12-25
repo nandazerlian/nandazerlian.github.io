@@ -1,6 +1,6 @@
 # nandazerlian.github.io
 
-Halaman portofolio dan layanan modular **Nanda Zerlian** (Corporate Planning, FP&A, dan Local Reporting Tools).
+Halaman portofolio personal branding dan studi kasus clean-room **Nanda Zerlian** (Corporate Planning, FP&A, dan Local Reporting Tools).
 
 - 100% statis (tanpa external CDN, tanpa server backend)
 - Responsif desktop & mobile

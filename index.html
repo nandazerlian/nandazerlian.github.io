@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nanda Zerlian | Corporate Planning, FP&amp;A &amp; Local Reporting Tools</title>
-<meta name="description" content="Portofolio dan layanan modular Nanda Zerlian: sistem pelaporan keuangan dan RKAP 100% lokal (Excel, PPT/Canva editable, Word/PDF, simulator offline).">
+<meta name="description" content="Portofolio personal branding dan studi kasus clean-room Nanda Zerlian: sistem pelaporan keuangan dan RKAP 100% lokal (Excel, PPT/Canva editable, Word/PDF, simulator offline).">
 <style>
   :root {
     --bg: #FFFFFF;
     --surface: #F8FAFC;
-    --surface-teal: #F0FDFA;
     --border: #E2E8F0;
     --border-strong: #CBD5E1;
     --ink: #0F172A;
@@ -18,8 +17,6 @@
     --navy: #1E3A5F;
     --navy-dark: #152B47;
     --teal: #0F766E;
-    --teal-soft: #CCFBF1;
-    --teal-border: #99F6E4;
     --green: #047857;
     --green-bg: #F0FDF4;
     --green-border: #BBF7D0;
@@ -68,9 +65,7 @@
     color: var(--ink);
     white-space: nowrap;
   }
-  .brand span {
-    color: var(--teal);
-  }
+  .brand span { color: var(--teal); }
   .nav-links {
     display: flex;
     align-items: center;
@@ -320,83 +315,7 @@
     gap: 10px;
   }
 
-  /* Services Grid */
-  .svc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-  .svc-card {
-    background: #FFFFFF;
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-  }
-  .svc-card.featured {
-    background: var(--surface-teal);
-    border-color: var(--teal-border);
-    border-top: 4px solid var(--teal);
-  }
-  .svc-num {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--teal);
-  }
-  .svc-card h3 {
-    font-size: 19px;
-    line-height: 1.3;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .svc-card p {
-    font-size: 14.3px;
-    color: var(--body);
-    line-height: 1.55;
-  }
-  .svc-list {
-    margin-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 13.8px;
-    color: var(--ink);
-    line-height: 1.48;
-  }
-  .svc-note {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .scoping-banner {
-    margin-top: 24px;
-    padding: 20px 24px;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-left: 4px solid var(--navy);
-    border-radius: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .scoping-banner p {
-    font-size: 14.5px;
-    color: var(--body);
-    max-width: 760px;
-  }
-  .scoping-banner strong { color: var(--ink); }
-
-  /* Process */
+  /* Principles */
   .steps-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -434,7 +353,7 @@
     line-height: 1.5;
   }
 
-  /* Recruiter & Capabilities */
+  /* Profile & Capabilities */
   .profile-box {
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -517,7 +436,7 @@
 
   /* Responsive */
   @media (max-width: 960px) {
-    .demo-grid, .svc-grid, .cap-grid { grid-template-columns: 1fr; }
+    .demo-grid, .cap-grid { grid-template-columns: 1fr; }
     .steps-grid { grid-template-columns: repeat(2, 1fr); }
     .metrics-strip { grid-template-columns: 1fr; gap: 16px; }
     .metric-item:not(:last-child) {
@@ -550,11 +469,10 @@
     <a href="#" class="brand">Nanda <span>Zerlian</span></a>
     <nav class="nav-links" aria-label="Navigasi utama">
       <a href="#studi-kasus">Studi Kasus</a>
-      <a href="#layanan">Layanan</a>
-      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#prinsip-kerja">Prinsip Kerja</a>
       <a href="#profil">Profil</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Diskusi via LinkedIn DM</a>
+    <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Terhubung di LinkedIn</a>
   </div>
 </header>
 
@@ -562,14 +480,14 @@
   <!-- HERO -->
   <div class="hero">
     <div class="container">
-      <div class="eyebrow"><span class="eyebrow-dot"></span>Corporate Planning &amp; FP&amp;A &bull; Local Reporting Tools</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Corporate Planning &amp; FP&amp;A &bull; Clean-Room Portfolio</div>
       <h1>Dari 1 Master Excel Jadi Kertas Kerja, Paparan Editable, dan Buku RKAP, <span>100% Lokal.</span></h1>
       <p class="hero-lead">
-        Praktisi Corporate Planning yang membangun alur pelaporan keuangan otomatis, tervalidasi, dan offline (tanpa mengirim data perusahaan ke AI publik). Terbuka untuk peran <strong>Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation (level Manager / Lead)</strong> serta proyek otomasi modular untuk tim korporat.
+        Praktisi Corporate Planning &amp; FP&amp;A yang membangun alur pelaporan keuangan otomatis, tervalidasi, dan offline (tanpa mengirim data perusahaan ke AI publik). Situs ini mendokumentasikan kumpulan studi kasus clean-room dan pendekatan kerja lokal untuk peran <strong>Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation</strong>.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#studi-kasus">Lihat Studi Kasus Live &rarr;</a>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Jadwalkan Scoping 15 Menit</a>
+        <a class="btn btn-secondary" href="https://github.com/nandazerlian" target="_blank" rel="noopener">GitHub Profile</a>
       </div>
 
       <div class="metrics-strip">
@@ -677,103 +595,47 @@
     </div>
   </section>
 
-  <!-- LAYANAN JASA MODULAR -->
-  <section id="layanan">
+  <!-- PRINSIP KERJA -->
+  <section id="prinsip-kerja">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Layanan Modular (B2B &amp; Tim Korporat)</div>
-        <h2>Solusi Praktis untuk Mengurangi Kerja Ulang Pelaporan</h2>
-        <p>Tiga paket terstruktur yang dirancang agar mudah diadopsi oleh tim finance, corporate planning, dan operasional tanpa ketergantungan pada server mahal atau layanan cloud publik.</p>
-      </div>
-
-      <div class="svc-grid">
-        <div class="svc-card">
-          <span class="svc-num">Paket 01</span>
-          <h3>Audit &amp; Rapikan Alur Excel / Pelaporan</h3>
-          <p>Cocok untuk tim yang file pelaporannya makin berat, penuh link lintas-workbook yang rapuh, dan rawan beda versi menjelang rapat.</p>
-          <ul class="svc-list">
-            <li>Pemetaan sumber data dan titik rawan rumus error</li>
-            <li>Desain ulang struktur 1 tab sumber utama</li>
-            <li>Checklist validasi pra-kirim (Balance Sheet, total wilayah, narasi)</li>
-          </ul>
-          <div class="svc-note">Estimasi setelah sesi scoping 15 menit</div>
-        </div>
-
-        <div class="svc-card featured">
-          <span class="svc-num">Paket 02 &bull; Paling Banyak Dicari</span>
-          <h3>Build Tool Laporan Lokal &amp; Simulator Offline</h3>
-          <p>Pembuatan alat lokal khusus yang mengubah 1 Master Excel menjadi paket laporan lengkap sekaligus halaman simulasi asumsi untuk ruang rapat.</p>
-          <ul class="svc-list">
-            <li>Output sinkron: Kertas Kerja Excel, Paparan Editable (PPT/Canva), dan Buku RKAP / Laporan (Word/PDF)</li>
-            <li>Rem otomatis bila ada error rumus atau selisih antar-tabel</li>
-            <li>What-If Simulator HTML offline + dokumentasi pemakaian</li>
-          </ul>
-          <div class="svc-note">Estimasi setelah sesi scoping 15 menit</div>
-        </div>
-
-        <div class="svc-card">
-          <span class="svc-num">Paket 03</span>
-          <h3>Workshop Praktis Tim Finance / Planning Non-IT</h3>
-          <p>Sesi praktik langsung berbasis data fiktif agar tim non-IT mampu menyusun aturan bisnis, membangun tool lokal, dan merawat alurnya sendiri.</p>
-          <ul class="svc-list">
-            <li>Metodologi aman pakai AI tanpa mengunggah file kantor</li>
-            <li>Studi kasus langsung dari alur Excel ke PDF &amp; simulator</li>
-            <li>Template kerja lokal dan panduan prompt terstruktur</li>
-          </ul>
-          <div class="svc-note">Estimasi setelah sesi scoping 15 menit</div>
-        </div>
-      </div>
-
-      <div class="scoping-banner">
-        <p>
-          <strong>Prinsip Transparansi &amp; Privasi:</strong> Seluruh proyek berjalan dengan pendekatan <strong>Local-First &amp; NDA-Safe</strong>. Estimasi biaya dan timeline disepakati setelah sesi scoping 15 menit via LinkedIn DM agar sesuai dengan kompleksitas file dan kebutuhan tim Anda.
-        </p>
-        <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Minta Sesi Scoping &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CARA KERJA AMAN -->
-  <section id="cara-kerja">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-kicker">Alur Implementasi NDA-Safe</div>
-        <h2>4 Langkah Kerja yang Aman untuk Data Perusahaan</h2>
-        <p>Pemisahan tegas antara tahap perancangan alat dan tahap pengolahan angka asli memastikan kerahasiaan data internal tetap terjaga 100%.</p>
+        <div class="sec-kicker">Pendekatan &amp; Prinsip Kerja</div>
+        <h2>4 Prinsip yang Saya Pegang Saat Merapikan Alur Pelaporan</h2>
+        <p>Pemisahan tegas antara tahap eksperimen alat dan tahap pengolahan angka asli memastikan efisiensi berjalan seiring dengan akurasi serta keamanan data.</p>
       </div>
 
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-badge">1</div>
-          <h3>Scoping 15 Menit</h3>
-          <p>Diskusi singkat lewat LinkedIn DM untuk memahami jumlah tab, jenis output, dan bagian revisi yang paling menyita waktu.</p>
+          <h3>Satu Sumber Utama</h3>
+          <p>Semua tabel, grafik, paparan editable, dan dokumen laporan membaca dari satu Master Excel agar tidak ada beda versi.</p>
         </div>
         <div class="step-card">
           <div class="step-badge">2</div>
-          <h3>Prototipe Data Fiktif</h3>
-          <p>Menyusun kerangka tabel umum dan menguji kode memakai angka karangan (tanpa pernah meminta atau mengunggah file asli kantor ke AI).</p>
+          <h3>Eksperimen Data Fiktif</h3>
+          <p>Perancangan dan uji kode bersama AI selalu memakai perusahaan karangan (NSFT), tanpa pernah mengunggah file kantor.</p>
         </div>
         <div class="step-card">
           <div class="step-badge">3</div>
-          <h3>Rem Otomatis &amp; Uji</h3>
-          <p>Memasang pengecekan rumus error, keseimbangan Balance Sheet 0,00, dan kecocokan narasi terhadap tabel sebelum serah terima.</p>
+          <h3>Rem Otomatis Pra-Ekspor</h3>
+          <p>Pengecekan 0 error rumus, keseimbangan Balance Sheet 0,0000, dan kecocokan arah narasi terhadap tabel sebelum file jadi.</p>
         </div>
         <div class="step-card">
           <div class="step-badge">4</div>
-          <h3>Serah Terima Offline</h3>
-          <p>Tool dijalankan 100% lokal di komputer tim Anda lengkap dengan panduan langkah demi langkah agar mudah dipakai ulang tiap periode.</p>
+          <h3>Eksekusi 100% Offline</h3>
+          <p>Setelah tool selesai dirakit dan lolos uji otomatis, seluruh pengolahan angka dijalankan lokal di komputer sendiri.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROFIL RECRUITER & KONTAK -->
+  <!-- PROFIL & KONTAK -->
   <section id="profil">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Profil Eksekutif &amp; Kontak</div>
-        <h2>Siap Mendukung Peran Strategis &amp; Transformasi Keuangan</h2>
-        <p>Menjembatani ketelitian perencanaan korporat dengan pembangunan sistem pelaporan lokal yang dapat diverifikasi. Terbuka untuk peluang <strong>Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation (level Manager / Lead)</strong>.</p>
+        <div class="sec-kicker">Profil &amp; Kontak</div>
+        <h2>Menghubungkan Perencanaan Korporat dengan Otomasi Lokal</h2>
+        <p>Catatan dan portofolio ini saya susun sebagai dokumentasi perjalanan belajar sekaligus referensi nyata untuk peran <strong>Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation</strong>.</p>
       </div>
 
       <div class="profile-box">
@@ -794,8 +656,8 @@
 
         <div class="cta-bar">
           <div>
-            <h3>Tertarik Berdiskusi Soal Posisi atau Kebutuhan Tim?</h3>
-            <p>Dokumen <strong>Executive Portfolio Brief</strong> (recruiter) dan <strong>Service &amp; Workshop Offer Deck</strong> (klien jasa) tersedia melalui LinkedIn DM.</p>
+            <h3>Terbuka untuk Diskusi &amp; Peluang Karier</h3>
+            <p>Senang bertukar pikiran seputar Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation. <strong>Executive Portfolio Brief</strong> tersedia melalui LinkedIn DM.</p>
           </div>
           <div class="cta-buttons">
             <a class="btn btn-primary" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Kirim LinkedIn DM &rarr;</a>
