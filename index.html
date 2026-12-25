@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanda Zerlian | Corporate Planning, FP&amp;A &amp; Local Reporting Tools</title>
+<meta name="description" content="Portofolio dan layanan modular Nanda Zerlian: sistem pelaporan keuangan dan RKAP 100% lokal (Excel, PPT/Canva editable, Word/PDF, simulator offline).">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F8FAFC;
+    --surface-teal: #F0FDFA;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --ink: #0F172A;
+    --body: #334155;
+    --muted: #64748B;
+    --navy: #1E3A5F;
+    --navy-dark: #152B47;
+    --teal: #0F766E;
+    --teal-soft: #CCFBF1;
+    --teal-border: #99F6E4;
+    --green: #047857;
+    --green-bg: #F0FDF4;
+    --green-border: #BBF7D0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .top-rule {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--navy);
+    z-index: 100;
+  }
+
+  /* Navigation */
+  header {
+    position: sticky;
+    top: 4px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    z-index: 90;
+  }
+  .nav-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand span {
+    color: var(--teal);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--body);
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #FFFFFF;
+    border: 1.5px solid var(--navy);
+  }
+  .btn-primary:hover { background: var(--navy-dark); border-color: var(--navy-dark); }
+  .btn-secondary {
+    background: #FFFFFF;
+    color: var(--navy);
+    border: 1.5px solid var(--border-strong);
+  }
+  .btn-secondary:hover { background: var(--surface); border-color: var(--navy); }
+  .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 7px; }
+  .btn-teal {
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 1.5px solid var(--teal);
+  }
+  .btn-teal:hover { background: #115E59; border-color: #115E59; }
+
+  /* Layout */
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  section {
+    padding: 76px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  /* Hero */
+  .hero {
+    padding: 78px 0 72px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .eyebrow-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+  }
+  .hero h1 {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    max-width: 920px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero-lead {
+    font-size: 18px;
+    line-height: 1.62;
+    color: var(--body);
+    max-width: 780px;
+    margin-bottom: 30px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 24px 28px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+  }
+  .metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .metric-item:not(:last-child) {
+    border-right: 1px solid var(--border-strong);
+    padding-right: 18px;
+  }
+  .metric-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .metric-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .metric-val span { color: var(--teal); }
+  .metric-sub {
+    font-size: 13.5px;
+    color: var(--body);
+  }
+
+  /* Section Headers */
+  .sec-head {
+    max-width: 760px;
+    margin-bottom: 38px;
+  }
+  .sec-kicker {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .sec-head h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .sec-head p {
+    font-size: 16px;
+    color: var(--body);
+    line-height: 1.58;
+  }
+
+  /* Case Studies Grid */
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .demo-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-top: 3.5px solid var(--navy);
+    border-radius: 14px;
+    padding: 26px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .demo-card.teal { border-top-color: var(--teal); }
+  .demo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .repo-name {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #FFFFFF;
+    border: 1px solid var(--border-strong);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+  }
+  .demo-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.28;
+  }
+  .demo-card p {
+    font-size: 14.5px;
+    color: var(--body);
+    line-height: 1.55;
+  }
+  .demo-facts {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13.8px;
+    color: var(--ink);
+    padding-top: 4px;
+  }
+  .demo-facts li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .demo-facts li::before {
+    content: "\2713";
+    color: var(--teal);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .demo-actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Services Grid */
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .svc-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .svc-card.featured {
+    background: var(--surface-teal);
+    border-color: var(--teal-border);
+    border-top: 4px solid var(--teal);
+  }
+  .svc-num {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .svc-card h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .svc-card p {
+    font-size: 14.3px;
+    color: var(--body);
+    line-height: 1.55;
+  }
+  .svc-list {
+    margin-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13.8px;
+    color: var(--ink);
+    line-height: 1.48;
+  }
+  .svc-note {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .scoping-banner {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .scoping-banner p {
+    font-size: 14.5px;
+    color: var(--body);
+    max-width: 760px;
+  }
+  .scoping-banner strong { color: var(--ink); }
+
+  /* Process */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-badge {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-card h3 {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .step-card p {
+    font-size: 13.8px;
+    color: var(--body);
+    line-height: 1.5;
+  }
+
+  /* Recruiter & Capabilities */
+  .profile-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 34px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .cap-col {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .cap-col h3 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .cap-col p {
+    font-size: 14px;
+    color: var(--body);
+    line-height: 1.58;
+  }
+  .cta-bar {
+    padding: 24px 28px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .cta-bar h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .cta-bar p {
+    font-size: 14.5px;
+    color: var(--body);
+  }
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 40px;
+    background: #FFFFFF;
+  }
+  .foot-wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .foot-wrap strong { color: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .demo-grid, .svc-grid, .cap-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .metrics-strip { grid-template-columns: 1fr; gap: 16px; }
+    .metric-item:not(:last-child) {
+      border-right: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-right: 0;
+      padding-bottom: 14px;
+    }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 44px; }
+    section { padding: 52px 0; }
+    .nav-wrap { padding: 14px 18px; }
+    .container { padding: 0 18px; }
+    .profile-box { padding: 24px 20px; }
+    .cta-bar { padding: 20px; }
+    .btn { width: 100%; }
+    .demo-actions .btn, .cta-buttons .btn { width: 100%; }
+    .nav-wrap .btn { width: auto; padding: 8px 14px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="top-rule"></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">Nanda <span>Zerlian</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#studi-kasus">Studi Kasus</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#profil">Profil</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Diskusi via LinkedIn DM</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Corporate Planning &amp; FP&amp;A &bull; Local Reporting Tools</div>
+      <h1>Dari 1 Master Excel Jadi Kertas Kerja, Paparan Editable, dan Buku RKAP, <span>100% Lokal.</span></h1>
+      <p class="hero-lead">
+        Praktisi Corporate Planning yang membangun alur pelaporan keuangan otomatis, tervalidasi, dan offline (tanpa mengirim data perusahaan ke AI publik). Terbuka untuk peran <strong>Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation (level Manager / Lead)</strong> serta proyek otomasi modular untuk tim korporat.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#studi-kasus">Lihat Studi Kasus Live &rarr;</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Jadwalkan Scoping 15 Menit</a>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <span class="metric-label">Revisi Asumsi ke 3 Output</span>
+          <div class="metric-val">2-3 hari <span>&rarr; 15-30 mnt</span></div>
+          <span class="metric-sub">Sinkronisasi Excel, PPT/Canva editable, dan Word/PDF</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Standar Validasi Otomatis</span>
+          <div class="metric-val"><span>0,0000</span> Tie-Out</div>
+          <span class="metric-sub">Balance Sheet, total wilayah, dan cek narasi vs tabel</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Keamanan Data</span>
+          <div class="metric-val"><span>100%</span> Lokal</div>
+          <span class="metric-sub">Nol data kantor dikirim ke AI publik saat eksekusi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDI KASUS & LIVE DEMO -->
+  <section id="studi-kasus">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Bukti Nyata (Clean-Room Portfolio)</div>
+        <h2>4 Demo Interaktif yang Bisa Langsung Dicoba</h2>
+        <p>Seluruh proyek di bawah memakai data fiktif (PT Nusantara Sejahtera Fiktif Tbk / NSFT dan aset sintetis SIM01-SIM30), nol data internal kantor, dan dilengkapi pengujian otomatis.</p>
+      </div>
+
+      <div class="demo-grid">
+        <article class="demo-card teal">
+          <div class="demo-top">
+            <span class="repo-name">fpa-autopilot-demo</span>
+            <span class="status-pill">Live Demo</span>
+          </div>
+          <h3>1 Master Excel ke Laporan PDF &amp; What-If Simulator</h3>
+          <p>Menghilangkan salin tempel manual antar-file. Semua tabel, grafik, dan dokumen menarik angka dari satu tab sumber dengan rem otomatis sebelum file boleh diekspor.</p>
+          <ul class="demo-facts">
+            <li>7 tab Excel (310 rumus, 0 error) &rarr; 3 skenario Base, Upside, Stress</li>
+            <li>Cek Balance Sheet otomatis 0,0000 dan cek arah kalimat narasi vs tabel</li>
+            <li>Halaman HTML simulator 6 slider untuk uji asumsi cepat saat rapat</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-teal btn-sm" href="https://nandazerlian.github.io/fpa-autopilot-demo/" target="_blank" rel="noopener">Buka Live Demo &rarr;</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/nandazerlian/fpa-autopilot-demo" target="_blank" rel="noopener">Lihat Repo</a>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-top">
+            <span class="repo-name">cashflow-runway-sim</span>
+            <span class="status-pill">Live Demo</span>
+          </div>
+          <h3>Simulator Kas Langsung 13 Minggu &amp; Pendanaan</h3>
+          <p>Membantu manajemen melihat titik rawan kas saat penagihan pelanggan mundur atau beban modal naik, tanpa mengotak-atik rumus di file Excel utama.</p>
+          <ul class="demo-facts">
+            <li>Pergeseran asumsi AR/AP delay dan perhitungan kebutuhan fasilitas kredit</li>
+            <li>Cash Conservation Gate otomatis (selisih saldo kas 0,0000)</li>
+            <li>Tampilan responsif desktop dan mobile, siap dibuka offline</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-teal btn-sm" href="https://nandazerlian.github.io/cashflow-runway-sim/" target="_blank" rel="noopener">Buka Live Demo &rarr;</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/nandazerlian/cashflow-runway-sim" target="_blank" rel="noopener">Lihat Repo</a>
+          </div>
+        </article>
+
+        <article class="demo-card teal">
+          <div class="demo-top">
+            <span class="repo-name">variance-memo-demo</span>
+            <span class="status-pill">Live Demo</span>
+          </div>
+          <h3>Mesin Analisis Budget vs Actual &amp; Memo Eksekutif</h3>
+          <p>Menyusun perbandingan target terhadap realisasi secara konsisten dan memisahkan penyebab selisih agar pembahasan rapat fokus pada tindakan bisnis.</p>
+          <ul class="demo-facts">
+            <li>Dekomposisi exact Price/Mix vs Volume pada seluruh segmen wilayah</li>
+            <li>Deteksi anomali otomatis (&plusmn;5% atau &plusmn;5 M) untuk penandaan cepat</li>
+            <li>Memo PDF 1 halaman yang konsisten dengan tabel sumber</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-teal btn-sm" href="https://nandazerlian.github.io/variance-memo-demo/" target="_blank" rel="noopener">Buka Live Demo &rarr;</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/nandazerlian/variance-memo-demo" target="_blank" rel="noopener">Lihat Repo</a>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <div class="demo-top">
+            <span class="repo-name">quant-pitfalls-demo</span>
+            <span class="status-pill">Live Demo</span>
+          </div>
+          <h3>Lab Kausalitas 5 Layer &amp; Pengujian Anti-Bias</h3>
+          <p>Demonstrasi disiplin validasi data pada 30 aset sintetis (SIM01-SIM30, 1.260 hari) untuk memastikan analisis bebas lookahead bias dan asumsi yang tidak realistis.</p>
+          <ul class="demo-facts">
+            <li>Pembandingan transparan 5 layer termasuk efek data lag dan biaya transaksi</li>
+            <li>Pengujian otomatis pytest terhadap perubahan data masa depan</li>
+            <li>Edukasi murni metodologi kuantitatif (nol ticker asli, nol saran investasi)</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-teal btn-sm" href="https://nandazerlian.github.io/quant-pitfalls-demo/" target="_blank" rel="noopener">Buka Live Demo &rarr;</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/nandazerlian/quant-pitfalls-demo" target="_blank" rel="noopener">Lihat Repo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN JASA MODULAR -->
+  <section id="layanan">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Layanan Modular (B2B &amp; Tim Korporat)</div>
+        <h2>Solusi Praktis untuk Mengurangi Kerja Ulang Pelaporan</h2>
+        <p>Tiga paket terstruktur yang dirancang agar mudah diadopsi oleh tim finance, corporate planning, dan operasional tanpa ketergantungan pada server mahal atau layanan cloud publik.</p>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-card">
+          <span class="svc-num">Paket 01</span>
+          <h3>Audit &amp; Rapikan Alur Excel / Pelaporan</h3>
+          <p>Cocok untuk tim yang file pelaporannya makin berat, penuh link lintas-workbook yang rapuh, dan rawan beda versi menjelang rapat.</p>
+          <ul class="svc-list">
+            <li>Pemetaan sumber data dan titik rawan rumus error</li>
+            <li>Desain ulang struktur 1 tab sumber utama</li>
+            <li>Checklist validasi pra-kirim (Balance Sheet, total wilayah, narasi)</li>
+          </ul>
+          <div class="svc-note">Estimasi setelah sesi scoping 15 menit</div>
+        </div>
+
+        <div class="svc-card featured">
+          <span class="svc-num">Paket 02 &bull; Paling Banyak Dicari</span>
+          <h3>Build Tool Laporan Lokal &amp; Simulator Offline</h3>
+          <p>Pembuatan alat lokal khusus yang mengubah 1 Master Excel menjadi paket laporan lengkap sekaligus halaman simulasi asumsi untuk ruang rapat.</p>
+          <ul class="svc-list">
+            <li>Output sinkron: Kertas Kerja Excel, Paparan Editable (PPT/Canva), dan Buku RKAP / Laporan (Word/PDF)</li>
+            <li>Rem otomatis bila ada error rumus atau selisih antar-tabel</li>
+            <li>What-If Simulator HTML offline + dokumentasi pemakaian</li>
+          </ul>
+          <div class="svc-note">Estimasi setelah sesi scoping 15 menit</div>
+        </div>
+
+        <div class="svc-card">
+          <span class="svc-num">Paket 03</span>
+          <h3>Workshop Praktis Tim Finance / Planning Non-IT</h3>
+          <p>Sesi praktik langsung berbasis data fiktif agar tim non-IT mampu menyusun aturan bisnis, membangun tool lokal, dan merawat alurnya sendiri.</p>
+          <ul class="svc-list">
+            <li>Metodologi aman pakai AI tanpa mengunggah file kantor</li>
+            <li>Studi kasus langsung dari alur Excel ke PDF &amp; simulator</li>
+            <li>Template kerja lokal dan panduan prompt terstruktur</li>
+          </ul>
+          <div class="svc-note">Estimasi setelah sesi scoping 15 menit</div>
+        </div>
+      </div>
+
+      <div class="scoping-banner">
+        <p>
+          <strong>Prinsip Transparansi &amp; Privasi:</strong> Seluruh proyek berjalan dengan pendekatan <strong>Local-First &amp; NDA-Safe</strong>. Estimasi biaya dan timeline disepakati setelah sesi scoping 15 menit via LinkedIn DM agar sesuai dengan kompleksitas file dan kebutuhan tim Anda.
+        </p>
+        <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Minta Sesi Scoping &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA AMAN -->
+  <section id="cara-kerja">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Alur Implementasi NDA-Safe</div>
+        <h2>4 Langkah Kerja yang Aman untuk Data Perusahaan</h2>
+        <p>Pemisahan tegas antara tahap perancangan alat dan tahap pengolahan angka asli memastikan kerahasiaan data internal tetap terjaga 100%.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge">1</div>
+          <h3>Scoping 15 Menit</h3>
+          <p>Diskusi singkat lewat LinkedIn DM untuk memahami jumlah tab, jenis output, dan bagian revisi yang paling menyita waktu.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">2</div>
+          <h3>Prototipe Data Fiktif</h3>
+          <p>Menyusun kerangka tabel umum dan menguji kode memakai angka karangan (tanpa pernah meminta atau mengunggah file asli kantor ke AI).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">3</div>
+          <h3>Rem Otomatis &amp; Uji</h3>
+          <p>Memasang pengecekan rumus error, keseimbangan Balance Sheet 0,00, dan kecocokan narasi terhadap tabel sebelum serah terima.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">4</div>
+          <h3>Serah Terima Offline</h3>
+          <p>Tool dijalankan 100% lokal di komputer tim Anda lengkap dengan panduan langkah demi langkah agar mudah dipakai ulang tiap periode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL RECRUITER & KONTAK -->
+  <section id="profil">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Profil Eksekutif &amp; Kontak</div>
+        <h2>Siap Mendukung Peran Strategis &amp; Transformasi Keuangan</h2>
+        <p>Menjembatani ketelitian perencanaan korporat dengan pembangunan sistem pelaporan lokal yang dapat diverifikasi. Terbuka untuk peluang <strong>Corporate Strategy, Business Planning, FP&amp;A, dan Finance Transformation (level Manager / Lead)</strong>.</p>
+      </div>
+
+      <div class="profile-box">
+        <div class="cap-grid">
+          <div class="cap-col">
+            <h3>Strategi &amp; FP&amp;A</h3>
+            <p>Perencanaan RKAP dan rencana bisnis, 3-statement modeling, uji sensitivitas skenario (Base, Upside, Stress), analisis variance bridge, dan arsitektur KPI eksekutif.</p>
+          </div>
+          <div class="cap-col">
+            <h3>Otomasi Pelaporan Lokal</h3>
+            <p>Alur otomatis dari 1 Master Excel ke Kertas Kerja Excel, Paparan Editable (PPT dan Canva), serta Buku RKAP / Laporan formal (Word/PDF) berbasis Python dan PowerShell.</p>
+          </div>
+          <div class="cap-col">
+            <h3>Kontrol Kualitas &amp; Simulator</h3>
+            <p>Validasi otomatis berbasis pengujian (pytest), pengecekan keseimbangan laporan, dan pembuatan What-If Simulator offline tanpa ketergantungan server eksternal.</p>
+          </div>
+        </div>
+
+        <div class="cta-bar">
+          <div>
+            <h3>Tertarik Berdiskusi Soal Posisi atau Kebutuhan Tim?</h3>
+            <p>Dokumen <strong>Executive Portfolio Brief</strong> (recruiter) dan <strong>Service &amp; Workshop Offer Deck</strong> (klien jasa) tersedia melalui LinkedIn DM.</p>
+          </div>
+          <div class="cta-buttons">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/nanda-zerlian/" target="_blank" rel="noopener">Kirim LinkedIn DM &rarr;</a>
+            <a class="btn btn-secondary" href="https://github.com/nandazerlian" target="_blank" rel="noopener">GitHub Profile</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-wrap">
+    <div><strong>Nanda Zerlian</strong> &bull; Tangerang / Jakarta, Indonesia</div>
+    <div>100% Clean-Room Portfolio (Data Fiktif NSFT &amp; SIM01-SIM30) &bull; Tanpa Data Korporasi Internal</div>
+  </div>
+</footer>
+</body>
+</html>
