@@ -247,6 +247,7 @@
     gap: 14px;
   }
   .demo-card.teal { border-top-color: var(--teal); }
+  .demo-card.wide { grid-column: 1 / -1; }
   .demo-top {
     display: flex;
     align-items: center;
@@ -515,11 +516,29 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">Bukti Nyata (Clean-Room Portfolio)</div>
-        <h2>4 Demo Interaktif yang Bisa Langsung Dicoba</h2>
+        <h2>5 Demo Interaktif yang Bisa Langsung Dicoba</h2>
         <p>Seluruh proyek di bawah memakai data fiktif (PT Nusantara Sejahtera Fiktif Tbk / NSFT dan aset sintetis SIM01-SIM30), nol data internal kantor, dan dilengkapi pengujian otomatis.</p>
       </div>
 
       <div class="demo-grid">
+        <article class="demo-card teal wide">
+          <div class="demo-top">
+            <span class="repo-name">branch-performance-bi-demo</span>
+            <span class="status-pill">Live Demo</span>
+          </div>
+          <h3>Dashboard Manajemen &amp; Monitoring Kinerja 15 Cabang</h3>
+          <p>Antarmuka BI korporat offline untuk memantau kinerja konsolidasi dan drill-down per regional maupun cabang tanpa bergantung pada server eksternal atau library CDN.</p>
+          <ul class="demo-facts">
+            <li>5 Regional &times; 15 Cabang &times; 12 Bulan (FY 2026) dengan filter periode, regional, pencarian, dan pengurutan metrik</li>
+            <li>Overview Manajemen (KPI konsolidasi, tren bulanan SVG, pencapaian regional, Top 3 &amp; Watchlist) + detail tren 12 bulan per cabang</li>
+            <li>Rekonsiliasi 3 tingkat otomatis: 15 Cabang = 5 Regional = Total Manajemen (selisih 0,0000)</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-teal btn-sm" href="https://nandazerlian.github.io/branch-performance-bi-demo/" target="_blank" rel="noopener">Buka Live Demo &rarr;</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/nandazerlian/branch-performance-bi-demo" target="_blank" rel="noopener">Lihat Repo</a>
+          </div>
+        </article>
+
         <article class="demo-card teal">
           <div class="demo-top">
             <span class="repo-name">fpa-autopilot-demo</span>
